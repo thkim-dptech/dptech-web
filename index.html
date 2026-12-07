@@ -4,24 +4,33 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>디피테크 (DP TECH) - 기계장비 및 압축기 설계 전문</title>
-    
+
+    <!-- 탭 아이콘(파비콘) / 홈 화면 아이콘 -->
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192x192.png">
+    <link rel="apple-touch-icon" href="icon-192x192.png">
+
     <!-- PWA 설정을 위한 manifest.json 연결 -->
     <link rel="manifest" href="manifest.json">
     <!-- 모바일 테마 색상 (DP TECH 브랜드 블루) -->
     <meta name="theme-color" content="#3B82F6">
-    
-    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- 디자인 파일: 외부 CDN 대신 저장소에 포함된 styles.css 사용 (첫 화면 깜빡임 방지) -->
+    <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
     <style>
         body { font-family: 'Noto Sans KR', sans-serif; }
         .font-inter { font-family: 'Inter', sans-serif; }
-        
+
+        /* 한글이 단어 중간에서 줄바꿈되지 않도록 */
+        h1, h2, h3, h4, p, li, span, figcaption { word-break: keep-all; }
+
         /* 섹션 이동 시 헤더에 가려지지 않도록 마진 설정 */
         section { scroll-margin-top: 80px; }
 
         .hero-gradient {
-            background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 58, 138, 0.9) 100%), 
-                        url('https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&q=80');
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 58, 138, 0.88) 100%),
+                        url('images/product-hp-bog.jpg');
             background-size: cover;
             background-position: center;
         }
@@ -31,11 +40,7 @@
             transform: translateY(30px);
             transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
         }
-
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
+        .reveal.active { opacity: 1; transform: translateY(0); }
 
         .glass-nav {
             background: rgba(255, 255, 255, 0.85);
@@ -43,16 +48,8 @@
             -webkit-backdrop-filter: blur(16px);
         }
 
-        .logo-container {
-            height: 60px;
-            display: flex;
-            align-items: center;
-        }
-
-        .logo-fallback {
-            display: flex;
-            align-items: flex-start;
-        }
+        .logo-container { height: 60px; display: flex; align-items: center; }
+        .logo-fallback { display: flex; align-items: flex-start; }
 
         .milestone-card {
             border-left: 3px solid #e2e8f0;
@@ -64,7 +61,12 @@
             transform: translateX(5px);
             box-shadow: 0 10px 30px -10px rgba(0,0,0,0.05);
         }
-        
+
+        details > summary { list-style: none; cursor: pointer; }
+        details > summary::-webkit-details-marker { display: none; }
+        details[open] .more-label { display: none; }
+        details:not([open]) .less-label { display: none; }
+
         .hidden-field { display: none !important; visibility: hidden !important; }
     </style>
 
@@ -95,7 +97,7 @@
                                         <circle cx="19" cy="47" r="7" fill="#22C55E"/>
                                     </svg>
                                 </div>
-                                <div class="flex flex-col" style="width: 154px;"> 
+                                <div class="flex flex-col" style="width: 154px;">
                                     <span class="text-[38px] font-black text-[#3B82F6] font-inter tracking-tighter leading-[0.78] uppercase block">DP TECH</span>
                                     <div class="flex justify-between text-[7.2px] font-bold text-black uppercase mt-1 w-full">
                                         <span>DESIGN</span><span>PRODUCT</span><span>/</span><span>DEVELOPMENT</span><span>PROTOTYPE</span>
@@ -105,35 +107,38 @@
                         </div>
                     </a>
                 </div>
-                
-                <div class="hidden md:flex space-x-10 items-center font-medium text-slate-600">
+
+                <div class="hidden lg:flex space-x-8 items-center font-medium text-slate-600">
                     <a href="#home" class="hover:text-blue-600 transition-colors text-sm">홈</a>
                     <a href="#about" class="hover:text-blue-600 transition-colors text-sm">기업소개</a>
-                    <a href="#performance" class="hover:text-blue-600 transition-colors text-sm">주요실적</a>
                     <a href="#services" class="hover:text-blue-600 transition-colors text-sm">핵심역량</a>
-                    <a href="#contact" class="hover:text-blue-600 transition-colors text-sm">문의하기</a>
+                    <a href="#products" class="hover:text-blue-600 transition-colors text-sm">취급제품</a>
+                    <a href="#performance" class="hover:text-blue-600 transition-colors text-sm">주요실적</a>
+                    <a href="#rnd" class="hover:text-blue-600 transition-colors text-sm">연구개발</a>
+                    <a href="#contact" class="px-5 py-2.5 bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition-colors text-sm font-bold">문의하기</a>
                 </div>
 
-                <button id="mobile-menu-btn" class="md:hidden text-slate-600 p-2">
+                <button id="mobile-menu-btn" class="lg:hidden text-slate-600 p-2" aria-label="메뉴 열기">
                     <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/>
                     </svg>
                 </button>
             </div>
         </div>
-        
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 p-6 space-y-4 shadow-2xl">
+
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 p-6 space-y-4 shadow-2xl">
             <a href="#home" class="block text-lg font-bold text-slate-800">홈</a>
             <a href="#about" class="block text-lg font-bold text-slate-800">기업소개</a>
-            <a href="#performance" class="block text-lg font-bold text-slate-800">주요실적</a>
             <a href="#services" class="block text-lg font-bold text-slate-800">핵심역량</a>
-            <a href="#contact" class="block text-lg font-bold text-slate-800">문의하기</a>
+            <a href="#products" class="block text-lg font-bold text-slate-800">취급제품</a>
+            <a href="#performance" class="block text-lg font-bold text-slate-800">주요실적</a>
+            <a href="#rnd" class="block text-lg font-bold text-slate-800">연구개발</a>
+            <a href="#contact" class="block text-lg font-bold text-blue-600">문의하기</a>
         </div>
     </nav>
 
     <!-- Hero Section -->
     <section id="home" class="hero-gradient min-h-screen flex items-center relative overflow-hidden">
-        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-10"></div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 relative z-10 w-full">
             <div class="max-w-none">
                 <div class="inline-flex items-center space-x-2 bg-blue-500/20 border border-blue-400/30 px-4 py-1.5 rounded-full mb-8">
@@ -141,22 +146,21 @@
                     <span class="text-blue-200 text-xs font-bold tracking-widest uppercase font-inter">Design Product / Development Prototype</span>
                 </div>
                 <h1 class="font-bold text-white mb-12 tracking-tight">
-                    <span class="block text-4xl sm:text-6xl md:text-8xl leading-tight">기계장비 및 압축기설계</span>
-                    <div class="h-6 md:h-10"></div>
-                    <span class="text-[1.65rem] sm:text-5xl md:text-8xl text-blue-400 leading-tight whitespace-nowrap inline-block">관련분야 최고의 솔루션 제공</span>
+                    <span class="block text-4xl sm:text-6xl md:text-7xl leading-tight">공기·가스 압축기<br class="sm:hidden"> 설계·개발 전문</span>
+                    <span class="block h-4 md:h-8"></span>
+                    <span class="block text-2xl sm:text-4xl md:text-5xl lg:text-6xl text-blue-400 leading-tight">설계부터 초도품 개발,<br> 고객 승인도서까지 한 번에</span>
                 </h1>
-                <p class="text-xl md:text-2xl text-slate-300 mb-12 leading-relaxed max-w-5xl font-light">
-                    수십년의 엔지니어링 정수를 담았습니다.<br>
-                    산업용, 해상용 컴프레서에서 고압 BOG와 수소 부스터까지<br>
-                    디피테크가 귀사의 비전을 실현합니다.
+                <p class="text-lg md:text-2xl text-slate-300 mb-12 leading-relaxed max-w-4xl font-light">
+                    해상·산업용 공기압축기부터 고압 BOG, 수소·질소 부스터까지<br class="hidden md:block">
+                    26년간 압축기를 직접 설계·개발해 온 엔지니어가 귀사의 프로젝트를 지원합니다.
                 </p>
-                <div class="flex flex-wrap gap-5">
-                    <a href="#services" class="px-10 py-5 bg-blue-600 text-white rounded-2xl font-bold hover:bg-blue-700 transition-all flex items-center group shadow-xl shadow-blue-600/20 text-lg">
-                        핵심 역량 보기
+                <div class="flex flex-wrap gap-4">
+                    <a href="#contact" class="px-8 py-4 md:px-10 md:py-5 bg-blue-600 text-white rounded-2xl font-bold hover:bg-blue-700 transition-all flex items-center group shadow-xl shadow-blue-600/20 text-lg">
+                        기술 상담하기
                         <svg class="w-5 h-5 ml-3 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
                     </a>
-                    <a href="#performance" class="px-10 py-5 bg-white/10 text-white border border-white/20 rounded-2xl font-bold hover:bg-white/20 transition-all backdrop-blur-md text-lg">
-                        주요 실적 확인
+                    <a href="#services" class="px-8 py-4 md:px-10 md:py-5 bg-white/10 text-white border border-white/20 rounded-2xl font-bold hover:bg-white/20 transition-all backdrop-blur-md text-lg">
+                        핵심 역량 보기
                     </a>
                 </div>
             </div>
@@ -164,7 +168,7 @@
     </section>
 
     <!-- About Section -->
-    <section id="about" class="py-32 bg-white">
+    <section id="about" class="py-24 md:py-32 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="max-w-4xl mx-auto reveal text-center">
                 <div class="flex items-center justify-center gap-3 mb-4">
@@ -172,87 +176,294 @@
                     <span class="text-blue-600 font-bold text-sm tracking-widest uppercase">Company Overview</span>
                     <div class="w-10 h-1 bg-blue-600"></div>
                 </div>
-                <h2 class="text-4xl md:text-5xl font-bold text-slate-900 mb-8 leading-tight">전문 설계 및 개발의<br>독보적인 기술력</h2>
-                <p class="text-slate-600 text-xl leading-relaxed mb-12">
+                <h2 class="text-3xl md:text-5xl font-bold text-slate-900 mb-8 leading-tight">압축기 설계·개발<br>전문 엔지니어링 기업</h2>
+                <p class="text-slate-600 text-lg md:text-xl leading-relaxed mb-6">
                     디피테크(DP TECH)는 공기/가스 압축기 및 각종 기계장비의 개념 설계부터 시제품 제작, 기술 문서 대응까지 전 과정을 지원하는 엔지니어링 전문 기업입니다.
                 </p>
-                <div class="p-10 bg-blue-50 rounded-3xl border border-blue-100/50 shadow-sm">
+                <p class="text-blue-700 font-bold text-lg mb-6">비전 | Compressor 및 관련분야 최고의 Solution 제공</p>
+                <div class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-sm font-bold mb-12">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                    벤처기업 확인 (혁신성장유형)
+                </div>
+                <div class="p-8 md:p-10 bg-blue-50 rounded-3xl border border-blue-100/50 shadow-sm">
                     <h4 class="font-bold text-blue-900 mb-8 flex items-center justify-center gap-2 text-xl">핵심 경쟁력</h4>
                     <div class="grid md:grid-cols-3 gap-8">
-                        <div><div class="w-3 h-3 bg-blue-600 rounded-full mx-auto mb-4"></div><p class="text-slate-700 font-medium leading-relaxed">국내외 대형 프로젝트 수행<br>노하우 및 실무 경력</p></div>
-                        <div><div class="w-3 h-3 bg-blue-600 rounded-full mx-auto mb-4"></div><p class="text-slate-700 font-medium leading-relaxed">2D/3D 정밀 설계 및<br>Solidworks 기반 모델링 최적화</p></div>
-                        <div><div class="w-3 h-3 bg-blue-600 rounded-full mx-auto mb-4"></div><p class="text-slate-700 font-medium leading-relaxed">국가 연구과제 책임자 역임을<br>통한 검증된 기술 신뢰도</p></div>
+                        <div><div class="w-3 h-3 bg-blue-600 rounded-full mx-auto mb-4"></div><p class="text-slate-700 font-medium leading-relaxed">국내 대형 조선소·오프쇼어<br>프로젝트 수행 경험</p></div>
+                        <div><div class="w-3 h-3 bg-blue-600 rounded-full mx-auto mb-4"></div><p class="text-slate-700 font-medium leading-relaxed">2D/3D 정밀 설계 및<br>Solidworks 기반 모델링</p></div>
+                        <div><div class="w-3 h-3 bg-blue-600 rounded-full mx-auto mb-4"></div><p class="text-slate-700 font-medium leading-relaxed">국가 연구과제 책임자 수행으로<br>검증된 기술 신뢰도</p></div>
                     </div>
                 </div>
+            </div>
+
+            <!-- 연혁 + 사업장 -->
+            <div class="mt-20 grid lg:grid-cols-3 gap-10 items-start">
+                <div class="reveal lg:col-span-1">
+                    <h3 class="text-blue-600 font-bold text-sm tracking-widest uppercase mb-3">History</h3>
+                    <h4 class="text-2xl font-bold text-slate-900 mb-6">회사 연혁</h4>
+                    <ul class="space-y-5">
+                        <li class="flex gap-4"><span class="font-inter font-bold text-blue-600 w-20 flex-shrink-0">2026.04</span><span class="text-slate-700">벤처기업 확인 (혁신성장유형)</span></li>
+                        <li class="flex gap-4"><span class="font-inter font-bold text-blue-600 w-20 flex-shrink-0">2026</span><span class="text-slate-700">창업도약패키지(일반형) 과제 수행: AIR COMPRESSOR용 SEMI-OIL FREE SOLUTION</span></li>
+                        <li class="flex gap-4"><span class="font-inter font-bold text-blue-600 w-20 flex-shrink-0">2026</span><span class="text-slate-700">왕복동식 압축기용 SEMI-OIL FREE SOLUTION 특허 출원</span></li>
+                        <li class="flex gap-4"><span class="font-inter font-bold text-blue-600 w-20 flex-shrink-0">2024.11</span><span class="text-slate-700">부산테크노파크(사상구 엄궁동)로 사무실 이전</span></li>
+                        <li class="flex gap-4"><span class="font-inter font-bold text-blue-600 w-20 flex-shrink-0">2023</span><span class="text-slate-700">국가 연구과제 2건 책임 수행</span></li>
+                        <li class="flex gap-4"><span class="font-inter font-bold text-blue-600 w-20 flex-shrink-0">2022.07</span><span class="text-slate-700">디피테크 설립 (강서구 미음산단)</span></li>
+                    </ul>
+                </div>
+                <div class="reveal lg:col-span-2 grid grid-cols-3 gap-3 md:gap-4">
+                    <figure><img src="images/office-building.jpg" alt="본사 입주 건물 부산테크노파크" class="w-full aspect-[4/3] object-cover rounded-2xl" loading="lazy"><figcaption class="text-xs md:text-sm text-slate-500 mt-2 text-center">본사 입주 건물</figcaption></figure>
+                    <figure><img src="images/office.jpg" alt="사무실 전경" class="w-full aspect-[4/3] object-cover rounded-2xl" loading="lazy"><figcaption class="text-xs md:text-sm text-slate-500 mt-2 text-center">사무실 전경</figcaption></figure>
+                    <figure><img src="images/test-room.jpg" alt="취급제품 공장 시운전실" class="w-full aspect-[4/3] object-cover rounded-2xl" loading="lazy"><figcaption class="text-xs md:text-sm text-slate-500 mt-2 text-center">취급제품 시운전실</figcaption></figure>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section (핵심역량) -->
+    <section id="services" class="py-24 md:py-32 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-16 reveal">
+                <h3 class="text-blue-600 font-bold text-sm tracking-widest uppercase mb-4">Core Competence</h3>
+                <h2 class="text-3xl md:text-5xl font-bold text-slate-900">핵심역량</h2>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="p-8 bg-white rounded-3xl shadow-sm reveal">
+                    <div class="font-inter text-blue-600 font-extrabold text-3xl mb-4">01</div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-3">공기·가스 압축기 전문설계</h4>
+                    <p class="text-slate-600 leading-relaxed">중·고압 왕복동, 스크류, BOG, 극저온 가스 압축기 설계</p>
+                </div>
+                <div class="p-8 bg-white rounded-3xl shadow-sm reveal">
+                    <div class="font-inter text-blue-600 font-extrabold text-3xl mb-4">02</div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-3">제품설계 및 초도품 개발</h4>
+                    <p class="text-slate-600 leading-relaxed">개념설계부터 시제품 제작, 시운전까지</p>
+                </div>
+                <div class="p-8 bg-white rounded-3xl shadow-sm reveal">
+                    <div class="font-inter text-blue-600 font-extrabold text-3xl mb-4">03</div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-3">제품 및 개발 기술지원</h4>
+                    <p class="text-slate-600 leading-relaxed">설계변경, 일정 관리, 고객 시운전 검사 및 문제 해결</p>
+                </div>
+                <div class="p-8 bg-white rounded-3xl shadow-sm reveal">
+                    <div class="font-inter text-blue-600 font-extrabold text-3xl mb-4">04</div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-3">고객문서 대응 및 제작시방 작성</h4>
+                    <p class="text-slate-600 leading-relaxed">선주·조선소 승인도서, 제작시방서, 코멘트 대응</p>
+                </div>
+                <div class="p-8 bg-white rounded-3xl shadow-sm reveal">
+                    <div class="font-inter text-blue-600 font-extrabold text-3xl mb-4">05</div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-3">2D/3D 도면 작성 및 지원</h4>
+                    <p class="text-slate-600 leading-relaxed">Solidworks Premium 기반 모델링, 3D 프린터 샘플 확인</p>
+                </div>
+                <div class="p-8 bg-blue-600 rounded-3xl shadow-sm reveal flex flex-col justify-between gap-6">
+                    <h4 class="text-xl font-bold text-white">프로젝트 상담이 필요하신가요?</h4>
+                    <a href="#contact" class="inline-flex items-center font-bold text-white hover:underline">이메일로 문의하기
+                        <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 주요 시설 및 제공 업무 사진 -->
+            <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4 reveal">
+                <figure><img src="images/cad-solidworks.jpg" alt="Solidworks Premium 3D 설계 화면" class="w-full aspect-[4/3] object-cover rounded-2xl bg-white" loading="lazy"><figcaption class="text-sm text-slate-500 mt-2 text-center">Solidworks Premium</figcaption></figure>
+                <figure><img src="images/3d-printer.jpg" alt="샘플 확인용 3D 프린터" class="w-full aspect-[4/3] object-cover rounded-2xl bg-white" loading="lazy"><figcaption class="text-sm text-slate-500 mt-2 text-center">3D 프린터 (샘플 확인용)</figcaption></figure>
+                <figure><img src="images/approval-docs.jpg" alt="고객용 승인도서 및 시방서" class="w-full aspect-[4/3] object-cover rounded-2xl bg-white" loading="lazy"><figcaption class="text-sm text-slate-500 mt-2 text-center">고객용 승인도서 및 시방서</figcaption></figure>
+                <figure><img src="images/special-design.jpg" alt="특수압축기 개발 및 설계 도면" class="w-full aspect-[4/3] object-cover rounded-2xl bg-white" loading="lazy"><figcaption class="text-sm text-slate-500 mt-2 text-center">특수압축기 개발 및 설계</figcaption></figure>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section (취급제품) -->
+    <section id="products" class="py-24 md:py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-16 reveal flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+                <div>
+                    <h3 class="text-blue-600 font-bold text-sm tracking-widest uppercase mb-4">Products</h3>
+                    <h2 class="text-3xl md:text-5xl font-bold text-slate-900">취급제품</h2>
+                </div>
+                <p class="text-slate-600 leading-relaxed md:max-w-xl md:text-right">협력사 (주)동화뉴텍의 공기압축기 제품군을 산업용으로 공급하고 있습니다.<br class="hidden md:block"> 특수·가스 압축기는 <a href="#contact" class="text-blue-600 font-bold hover:underline">별도로 문의</a>해 주시기 바랍니다.</p>
+            </div>
+            <div class="grid grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+                <figure class="reveal bg-slate-50 rounded-3xl overflow-hidden"><img src="images/product-reciprocating.jpg" alt="중/고압 왕복동 압축기" class="w-full aspect-[4/3] object-cover" loading="lazy"><figcaption class="p-4 md:p-5 font-bold text-slate-900">중/고압 왕복동 압축기</figcaption></figure>
+                <figure class="reveal bg-slate-50 rounded-3xl overflow-hidden"><img src="images/product-screw.jpg" alt="스크류 압축기" class="w-full aspect-[4/3] object-contain bg-white" loading="lazy"><figcaption class="p-4 md:p-5 font-bold text-slate-900">스크류 압축기</figcaption></figure>
+                <figure class="reveal bg-slate-50 rounded-3xl overflow-hidden"><img src="images/product-small-gas.jpg" alt="소형/고압 가스압축기" class="w-full aspect-[4/3] object-cover" loading="lazy"><figcaption class="p-4 md:p-5 font-bold text-slate-900">소형/고압 가스압축기</figcaption></figure>
+                <figure class="reveal bg-slate-50 rounded-3xl overflow-hidden"><img src="images/product-screw-bog.jpg" alt="Screw BOG Compressor" class="w-full aspect-[4/3] object-cover" loading="lazy"><figcaption class="p-4 md:p-5 font-bold text-slate-900">Screw BOG Compressor</figcaption></figure>
+                <figure class="reveal bg-slate-50 rounded-3xl overflow-hidden"><img src="images/product-cryogenic-gas.jpg" alt="극저온 GAS Compressor" class="w-full aspect-[4/3] object-cover" loading="lazy"><figcaption class="p-4 md:p-5 font-bold text-slate-900">극저온 GAS Compressor</figcaption></figure>
+                <figure class="reveal bg-slate-50 rounded-3xl overflow-hidden"><img src="images/product-hp-bog.jpg" alt="H.P BOG Compressor" class="w-full aspect-[4/3] object-cover" loading="lazy"><figcaption class="p-4 md:p-5 font-bold text-slate-900">H.P BOG Compressor</figcaption></figure>
             </div>
         </div>
     </section>
 
     <!-- Performance Section -->
-    <section id="performance" class="py-32 bg-slate-50 relative overflow-hidden">
+    <section id="performance" class="py-24 md:py-32 bg-slate-50 relative overflow-hidden">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row justify-between items-end mb-20 reveal">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 reveal">
                 <div class="max-w-2xl">
                     <h3 class="text-blue-600 font-bold text-sm tracking-widest uppercase mb-4">Track Record</h3>
-                    <h2 class="text-4xl md:text-5xl font-bold text-slate-900">검증된 기술 실적</h2>
+                    <h2 class="text-3xl md:text-5xl font-bold text-slate-900">검증된 기술 실적</h2>
                 </div>
-                <p class="text-slate-500 font-medium mt-6 md:mt-0">수십년간 이어온 독보적인 기술 개발 성과</p>
+                <p class="text-slate-500 font-medium mt-6 md:mt-0">대표 엔지니어의 26년 압축기 설계·개발 성과</p>
             </div>
             <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
                 <div class="milestone-card p-8 bg-white rounded-3xl shadow-sm reveal">
                     <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-[10px] font-bold font-inter tracking-widest uppercase">Latest</span>
                     <h4 class="text-lg font-bold text-slate-900 my-4 leading-snug">미소유량 확인용<br>Oil Signal 개발</h4>
-                    <p class="text-slate-500 text-xs leading-relaxed">해상용 Main Air Compressor 실린더 윤활유 공급 확인 핵심 기술 장치 개발.</p>
+                    <p class="text-slate-500 text-sm leading-relaxed">해상용 Main Air Compressor 실린더 윤활유 공급 확인 장치 개발.</p>
                 </div>
                 <div class="milestone-card p-8 bg-white rounded-3xl shadow-sm reveal" style="transition-delay: 100ms;">
                     <span class="px-3 py-1 bg-slate-100 text-slate-600 rounded-full text-[10px] font-bold font-inter tracking-widest uppercase">Energy</span>
                     <h4 class="text-lg font-bold text-slate-900 my-4 leading-snug">LFS용 극저온<br>HP BOG 압축기</h4>
-                    <p class="text-slate-500 text-xs leading-relaxed">극저온 350bar 급 500kg/hr 왕복동 Oil Free 압축기 기술 상용화 지원.</p>
+                    <p class="text-slate-500 text-sm leading-relaxed">극저온 350bar 급 500kg/hr 왕복동 Oil Free 압축기 개발 (G350 series).</p>
                 </div>
                 <div class="milestone-card p-8 bg-white rounded-3xl shadow-sm reveal" style="transition-delay: 200ms;">
                     <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-[10px] font-bold font-inter tracking-widest uppercase">Hydrogen</span>
                     <h4 class="text-lg font-bold text-slate-900 my-4 leading-snug">수소(H2) 부스터<br>압축기 개발</h4>
-                    <p class="text-slate-500 text-xs leading-relaxed">Oil-Free 120bar 급 수소 부스터 압축기 개발 및 차세대 에너지 원천 기술 확보.</p>
+                    <p class="text-slate-500 text-sm leading-relaxed">Oil-Free 120bar 급 수소 부스터 압축기 개발.</p>
                 </div>
                 <div class="milestone-card p-8 bg-white rounded-3xl shadow-sm reveal" style="transition-delay: 300ms;">
                     <span class="px-3 py-1 bg-slate-100 text-slate-600 rounded-full text-[10px] font-bold font-inter tracking-widest uppercase">Offshore</span>
                     <h4 class="text-lg font-bold text-slate-900 my-4 leading-snug">FGSS용 극저온<br>LNG 고압 펌프</h4>
-                    <p class="text-slate-500 text-xs leading-relaxed">300bar 급 극저온 펌프 설계를 통한 선박 연료공급 시스템 최적화 완수.</p>
+                    <p class="text-slate-500 text-sm leading-relaxed">300bar 급 극저온 LNG H.P PUMP 개발.</p>
                 </div>
             </div>
-            <div class="mt-12 text-center reveal">
-                <p class="text-slate-400 text-sm">※ 그 외 수십년간 축적된 NeX 시리즈 및 초대형 공기압축기 개발 실적 다수 보유</p>
+
+            <!-- 기술개발 연표 -->
+            <div class="mt-16 grid lg:grid-cols-2 gap-8 items-start">
+                <div class="bg-white rounded-3xl p-6 md:p-10 shadow-sm reveal">
+                    <h4 class="text-xl font-bold text-slate-900 mb-6">기술개발 연표</h4>
+                    <ul class="divide-y divide-slate-100">
+                        <li class="py-3 flex gap-4"><span class="font-inter font-bold text-blue-600 w-12 flex-shrink-0">2026</span><span class="text-slate-700">AIR COMPRESSOR용 SEMI-OIL FREE SOLUTION 개발 (창업도약패키지)</span></li>
+                        <li class="py-3 flex gap-4"><span class="font-inter font-bold text-blue-600 w-12 flex-shrink-0">2025</span><span class="text-slate-700">중/대용량 H.P LNG PUMP 개발 (기술지원 및 컨설팅)</span></li>
+                        <li class="py-3 flex gap-4"><span class="font-inter font-bold text-blue-600 w-12 flex-shrink-0">2024</span><span class="text-slate-700">미소유량 확인용 Oil Signal 개발</span></li>
+                        <li class="py-3 flex gap-4"><span class="font-inter font-bold text-blue-600 w-12 flex-shrink-0">2022</span><span class="text-slate-700">LFS용 왕복동 Oil Free H.P BOG 압축기 개발 (극저온 350bar 급 500kg/hr, G350 series)</span></li>
+                        <li class="py-3 flex gap-4"><span class="font-inter font-bold text-blue-600 w-12 flex-shrink-0">2021</span><span class="text-slate-700">Oil Free 극저온 BOG/N2 압축기 개발 및 상용화 (G180/140 series)</span></li>
+                        <li class="py-3 flex gap-4"><span class="font-inter font-bold text-blue-600 w-12 flex-shrink-0">2021</span><span class="text-slate-700">250bar 급 N2 Booster Compressor 개발</span></li>
+                    </ul>
+                    <details class="mt-2">
+                        <summary class="py-3 text-blue-600 font-bold text-sm"><span class="more-label">+ 이전 실적 18건 더 보기</span><span class="less-label">− 접기</span></summary>
+                        <ul class="divide-y divide-slate-100">
+                            <li class="py-3 flex gap-4"><span class="font-inter font-bold text-blue-600 w-12 flex-shrink-0">2020</span><span class="text-slate-700">Oil-Free 120bar 급 H2 Booster Compressor 개발</span></li>
+                            <li class="py-3 flex gap-4"><span class="font-inter font-bold text-blue-600 w-12 flex-shrink-0">2020</span><span class="text-slate-700">150bar 급 Combination Type Compressor 개발</span></li>
+                            <li class="py-3 flex gap-4"><span class="font-inter font-bold text-blue-600 w-12 flex-shrink-0">2020</span><span class="text-slate-700">Oil-Free 300bar 급 N2 Booster Compressor 개발</span></li>
+                            <li class="py-3 flex gap-4"><span class="font-inter font-bold text-blue-600 w-12 flex-shrink-0">2019</span><span class="text-slate-700">FGSS용 BOG 압축기 개발 및 공급 (HSHI S9XX)</span></li>
+                            <li class="py-3 flex gap-4"><span class="font-inter font-bold text-blue-600 w-12 flex-shrink-0">2018</span><span class="text-slate-700">FGSS용 300bar급 극저온 LNG H.P PUMP 개발</span></li>
+                            <li class="py-3 flex gap-4"><span class="font-inter font-bold text-blue-600 w-12 flex-shrink-0">2017</span><span class="text-slate-700">고성능, 고신뢰성의 차세대 압축기 개발 (NeX-M series)</span></li>
+                            <li class="py-3 flex gap-4"><span class="font-inter font-bold text-blue-600 w-12 flex-shrink-0">2016</span><span class="text-slate-700">ALS용 1단압축 OIL FREE SCREW COMPRESSOR 개발</span></li>
+                            <li class="py-3 flex gap-4"><span class="font-inter font-bold text-blue-600 w-12 flex-shrink-0">2013</span><span class="text-slate-700">소형, 경량 30bar급 해상용 압축기 개발 및 상용화 (NeX-V series)</span></li>
+                            <li class="py-3 flex gap-4"><span class="font-inter font-bold text-blue-600 w-12 flex-shrink-0">2012</span><span class="text-slate-700">선박용 압축기의 AUTO DRAIN TRAP 및 CHECKER 개발 및 상용화</span></li>
+                            <li class="py-3 flex gap-4"><span class="font-inter font-bold text-blue-600 w-12 flex-shrink-0">2012</span><span class="text-slate-700">Oil Free 및 Inverter 방식 스크류 압축기 개발 및 상용화 (NeX-F series)</span></li>
+                            <li class="py-3 flex gap-4"><span class="font-inter font-bold text-blue-600 w-12 flex-shrink-0">2012</span><span class="text-slate-700">컴팩트형 차세대 스크류압축기 개발 (NeX-C series)</span></li>
+                            <li class="py-3 flex gap-4"><span class="font-inter font-bold text-blue-600 w-12 flex-shrink-0">2012</span><span class="text-slate-700">호흡용 초고압 압축기 개발 및 상용화 (NeX-H series)</span></li>
+                            <li class="py-3 flex gap-4"><span class="font-inter font-bold text-blue-600 w-12 flex-shrink-0">2011</span><span class="text-slate-700">대용량 수냉식 압축기의 HEAD GASKET 국산화 개발 및 상용화</span></li>
+                            <li class="py-3 flex gap-4"><span class="font-inter font-bold text-blue-600 w-12 flex-shrink-0">2011</span><span class="text-slate-700">선박엔진의 SOx 저감을 위한 MGO Cooling unit용 냉매압축기 개발</span></li>
+                            <li class="py-3 flex gap-4"><span class="font-inter font-bold text-blue-600 w-12 flex-shrink-0">2010</span><span class="text-slate-700">왕복동 압축기용 고내구성 CHECK VALVE 개발 및 상용화</span></li>
+                            <li class="py-3 flex gap-4"><span class="font-inter font-bold text-blue-600 w-12 flex-shrink-0">2009</span><span class="text-slate-700">선박용 SCREW TYPE 압축기 개발 (NeX-A/W series)</span></li>
+                            <li class="py-3 flex gap-4"><span class="font-inter font-bold text-blue-600 w-12 flex-shrink-0">2007</span><span class="text-slate-700">8500 TEU급 선박용 무진동 수냉식 대형 공기압축기 개발 및 상용화 (HLV-series)</span></li>
+                            <li class="py-3 flex gap-4"><span class="font-inter font-bold text-blue-600 w-12 flex-shrink-0">2005</span><span class="text-slate-700">왕복동압축기용 동흡진기 및 밸런스웨이트 적용기술 개발</span></li>
+                            <li class="py-3 flex gap-4"><span class="font-inter font-bold text-blue-600 w-12 flex-shrink-0">2002</span><span class="text-slate-700">초대형선박용 공기압축기의 고강도 알루미늄 피스톤장치 국산화 개발</span></li>
+                        </ul>
+                    </details>
+                </div>
+
+                <!-- 진행 프로젝트 -->
+                <div class="bg-white rounded-3xl p-6 md:p-10 shadow-sm reveal">
+                    <h4 class="text-xl font-bold text-slate-900 mb-6">진행 프로젝트 (설계 및 PM)</h4>
+                    <div class="space-y-6">
+                        <div>
+                            <p class="font-bold text-slate-900 mb-1">일반 해상(상선)용 공기압축기 설계 <span class="text-blue-600">· 연간 약 200개 프로젝트</span></p>
+                            <p class="text-slate-600 text-sm leading-relaxed">국내 대형조선소 및 중소 조선소, 해외(중국 등) 상선용 압축기 고객 대응 및 설계</p>
+                        </div>
+                        <div>
+                            <p class="font-bold text-slate-900 mb-1">오프쇼어 프로젝트 설계 및 관리</p>
+                            <p class="text-slate-600 text-sm leading-relaxed">SHI SN27XX DELFIN pjt. Starting Air Compressors (2026.11~)<br>SHI SN26XX CORAL pjt. Starting Air Compressors (2024.04~)<br>SHI SN26XX PZLNG pjt. Starting Air Compressors (2023.03~)</p>
+                        </div>
+                        <div>
+                            <p class="font-bold text-slate-900 mb-1">GAS·특수 프로젝트 설계 및 관리</p>
+                            <ul class="text-slate-600 text-sm leading-relaxed space-y-1">
+                                <li>DSME 25XX NRS System: N2 Compressor &amp; Skid, 362K LNG FSU (2020~2021)</li>
+                                <li>SHI SN23XX BOG Compressor Skid: LNG Fuelled A-MAX COT (2019~2021)</li>
+                                <li>HSHI S9XX BOG Compressor Skid: 14700 Class Container LFS (2019~2020)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- R&D Section (연구개발) -->
+    <section id="rnd" class="py-24 md:py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-16 reveal">
+                <h3 class="text-blue-600 font-bold text-sm tracking-widest uppercase mb-4">R&amp;D</h3>
+                <h2 class="text-3xl md:text-5xl font-bold text-slate-900">연구개발</h2>
+            </div>
+            <!-- 창업도약패키지 과제 -->
+            <div class="reveal mb-12 p-8 md:p-12 bg-gradient-to-br from-slate-900 to-blue-900 rounded-[32px] text-white">
+                <span class="inline-block px-3 py-1 bg-blue-500/20 border border-blue-400/30 rounded-full text-xs font-bold text-blue-200 mb-5">2026 창업도약패키지(일반형) · 완료 단계</span>
+                <h4 class="text-2xl md:text-3xl font-bold mb-4">AIR COMPRESSOR용 SEMI-OIL FREE SOLUTION 개발 및 공급</h4>
+                <p class="text-slate-300 leading-relaxed max-w-3xl mb-10">특허 출원한 Oil Breaker 기술을 왕복동식 피스톤 공기압축기에 적용해, 토출공기에 섞이는 오일을 크게 줄입니다. 고가의 수입 고압필터 없이도 ISO 8573-1 Oil Class 4 수준의 압축공기를 목표로 합니다.</p>
+                <div class="grid sm:grid-cols-3 gap-4 mb-10">
+                    <div class="p-5 bg-white/5 rounded-2xl border border-white/10"><div class="text-xs text-slate-400 mb-1">일반 왕복동 압축기</div><div class="font-inter font-bold text-xl">Oil Class X</div><div class="text-sm text-slate-400">약 10~15 mg/m³</div></div>
+                    <div class="p-5 bg-blue-600/30 rounded-2xl border border-blue-400/40"><div class="text-xs text-blue-200 mb-1">SEMI-OIL FREE 목표</div><div class="font-inter font-bold text-xl">Oil Class 4</div><div class="text-sm text-blue-200">5 mg/m³ 이하</div></div>
+                    <div class="p-5 bg-white/5 rounded-2xl border border-white/10"><div class="text-xs text-slate-400 mb-1">Oil Free 압축기</div><div class="font-inter font-bold text-xl">Oil Class 0</div><div class="text-sm text-slate-400">고가 장비</div></div>
+                </div>
+                <ul class="grid md:grid-cols-2 gap-x-10 gap-y-3 text-slate-200">
+                    <li class="flex gap-3"><span class="text-green-400 font-bold">✓</span>고압필터·우회배관 없이 조선소 압축공기 품질 기준 대응</li>
+                    <li class="flex gap-3"><span class="text-green-400 font-bold">✓</span>기존 압축기도 실린더·피스톤 일부 개조로 적용 가능</li>
+                    <li class="flex gap-3"><span class="text-green-400 font-bold">✓</span>윤활유 소모와 카본 생성 감소, 유지보수 주기 연장</li>
+                    <li class="flex gap-3"><span class="text-green-400 font-bold">✓</span>시제품 개조 후 ISO 8573-2 방식 유분 시험으로 성능 확인</li>
+                </ul>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-8 items-start">
+                <div class="space-y-6 reveal">
+                    <div class="p-8 bg-slate-50 rounded-3xl">
+                        <span class="text-xs font-bold text-blue-600">특허 출원 · 2026</span>
+                        <h4 class="text-lg font-bold text-slate-900 mt-2">왕복동식 압축기용 SEMI-OIL FREE SOLUTION</h4>
+                    </div>
+                    <div class="p-8 bg-slate-50 rounded-3xl">
+                        <span class="text-xs font-bold text-blue-600">국가과제 · 중소벤처기업부 · 2023.05 ~ 2024.01 · 책임자</span>
+                        <h4 class="text-lg font-bold text-slate-900 mt-2">해상용 Main Air Compressor의 실린더 윤활유 미소공급 확인용 Oil Signal 개발</h4>
+                    </div>
+                    <div class="p-8 bg-slate-50 rounded-3xl">
+                        <span class="text-xs font-bold text-blue-600">국가과제 · 산업통상자원부 · 2023.03 ~ 2023.12 · 책임자</span>
+                        <h4 class="text-lg font-bold text-slate-900 mt-2">회전기기의 불평형력 제어기술 개발</h4>
+                    </div>
+                    <p class="text-slate-500 text-sm">※ 디피테크 설립 이전에도 LNG 연료추진선 BOG 처리·재액화, 선박 공기윤활 시스템 등 국가과제를 책임자·실무자로 수행했습니다.</p>
+                </div>
+                <figure class="reveal">
+                    <img src="images/oil-signal.jpg" alt="미소유량용 Oil Signal 설계 및 시제품" class="w-full rounded-3xl bg-slate-50" loading="lazy">
+                    <figcaption class="text-sm text-slate-500 mt-3 text-center">미소유량용 Oil Signal 설계 및 시제품</figcaption>
+                </figure>
             </div>
         </div>
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="py-32 bg-slate-900 relative">
+    <section id="contact" class="py-24 md:py-32 bg-slate-900 relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid lg:grid-cols-2 gap-20 items-start">
+            <div class="grid lg:grid-cols-2 gap-16 lg:gap-20 items-start">
                 <div class="reveal">
-                    <h2 class="text-4xl font-bold text-white mb-8">성공적인 파트너십을<br>제안합니다</h2>
-                    <p class="text-slate-400 text-lg mb-12">설계부터 기술 문서 대응까지, 디피테크의 전문 엔지니어어가 귀사의 프로젝트를 완벽하게 서포트합니다.</p>
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-8">성공적인 파트너십을<br>제안합니다</h2>
+                    <p class="text-slate-400 text-lg mb-12">설계부터 기술 문서 대응까지, 디피테크의 전문 엔지니어가 귀사의 프로젝트를 지원합니다. 문의는 이메일 또는 오른쪽 양식으로 보내 주세요.</p>
                     <div class="space-y-8 text-white">
                         <div class="flex items-center gap-6">
-                            <div class="w-14 h-14 bg-blue-600/10 rounded-2xl flex items-center justify-center text-blue-400 border border-blue-600/20"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 00-2 2z"/></svg></div>
-                            <div><span class="text-slate-500 text-xs font-bold uppercase tracking-widest">Email</span><div class="text-xl font-medium">dp@dpth.co.kr</div></div>
+                            <div class="w-14 h-14 bg-blue-600/10 rounded-2xl flex items-center justify-center text-blue-400 border border-blue-600/20 flex-shrink-0"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg></div>
+                            <div><span class="text-slate-500 text-xs font-bold uppercase tracking-widest">Email</span><div class="text-xl font-medium"><a href="mailto:dp@dpth.co.kr" class="hover:text-blue-400">dp@dpth.co.kr</a></div></div>
                         </div>
                         <div class="flex items-center gap-6">
-                            <div class="w-14 h-14 bg-blue-600/10 rounded-2xl flex items-center justify-center text-blue-400 border border-blue-600/20"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg></div>
-                            <div><span class="text-slate-500 text-xs font-bold uppercase tracking-widest">Website</span><div class="text-xl font-medium">www.dpth.co.kr</div></div>
+                            <div class="w-14 h-14 bg-blue-600/10 rounded-2xl flex items-center justify-center text-blue-400 border border-blue-600/20 flex-shrink-0"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg></div>
+                            <div><span class="text-slate-500 text-xs font-bold uppercase tracking-widest">Office</span><div class="text-lg font-medium">부산시 사상구 엄궁로 70-16 부산테크노파크 405호</div>
+                                <a href="https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%EC%8B%9C%20%EC%82%AC%EC%83%81%EA%B5%AC%20%EC%97%84%EA%B6%81%EB%A1%9C%2070-16" target="_blank" rel="noopener" class="text-sm text-blue-400 hover:underline">지도 보기 →</a></div>
                         </div>
                     </div>
                 </div>
                 <div class="reveal relative overflow-hidden">
-                    <form id="main-contact-form" action="https://formspree.io/f/mreygeer" method="POST" class="bg-white rounded-[40px] p-10 md:p-12 shadow-2xl space-y-6">
+                    <form id="main-contact-form" action="https://formspree.io/f/mreygeer" method="POST" class="bg-white rounded-[40px] p-8 md:p-12 shadow-2xl space-y-6">
                         <h4 class="text-2xl font-bold text-slate-900 mb-8">기술 상담 및 의뢰</h4>
                         <div class="grid md:grid-cols-2 gap-4">
                             <input type="text" name="name" placeholder="담당자명" required class="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-600/20">
-                            <input type="text" name="tel" placeholder="연락처" required class="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-600/20">
+                            <input type="text" name="company" placeholder="회사명" class="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-600/20">
                         </div>
-                        <input type="email" name="email" placeholder="이메일 주소" required class="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-600/20">
-                        <textarea name="message" rows="4" placeholder="문의 내용 (제품 설계, 기술 지원 등)" required class="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-600/20"></textarea>
+                        <input type="email" name="email" placeholder="이메일 주소 (회신 받으실 주소)" required class="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-600/20">
+                        <textarea name="message" rows="5" placeholder="문의 내용 (제품 설계, 기술 지원 등)" required class="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-600/20"></textarea>
                         <input type="text" name="_gotcha" class="hidden-field">
                         <button type="submit" id="submit-btn" class="w-full py-5 bg-blue-600 text-white rounded-2xl font-bold hover:bg-blue-700 shadow-xl shadow-blue-500/30 transition-all text-lg flex items-center justify-center">
                             <span id="btn-text">메시지 보내기</span>
@@ -262,7 +473,7 @@
                     <div id="success-overlay" class="hidden absolute inset-0 bg-white/95 backdrop-blur-sm rounded-[40px] z-20 flex flex-col items-center justify-center p-12 text-center border-2 border-blue-50">
                         <div class="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mb-6"><svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg></div>
                         <h4 class="text-2xl font-bold text-slate-900 mb-3">전송 완료</h4>
-                        <p class="text-slate-600 mb-8">성공적으로 접수되었습니다. 곧 연락드리겠습니다.</p>
+                        <p class="text-slate-600 mb-8">성공적으로 접수되었습니다. 이메일로 회신드리겠습니다.</p>
                         <button onclick="resetContactForm()" class="px-8 py-3 bg-slate-900 text-white rounded-xl font-bold hover:bg-blue-600 transition-colors shadow-lg">확인</button>
                     </div>
                 </div>
@@ -289,15 +500,16 @@
                             </div>
                         </div>
                     </div>
-                    <p class="text-sm mt-4 leading-relaxed max-w-sm">Specialist in Design & Development of Air/Gas Compressors.<br>Design Product / Development Prototype.</p>
+                    <p class="text-sm mt-4 leading-relaxed max-w-sm">Specialist in Design &amp; Development of Air/Gas Compressors.<br>Design Product / Development Prototype.</p>
                 </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-16">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-16">
                     <div class="space-y-4"><h5 class="text-white font-bold text-sm uppercase tracking-widest">Office</h5><p class="text-xs">부산시 사상구 엄궁로 70-16<br>부산테크노파크 405호</p></div>
                     <div class="space-y-4"><h5 class="text-white font-bold text-sm uppercase tracking-widest">Contact</h5><p class="text-xs">E. dp@dpth.co.kr<br>W. www.dpth.co.kr</p></div>
+                    <div class="space-y-4"><h5 class="text-white font-bold text-sm uppercase tracking-widest">Partner</h5><p class="text-xs"><a href="https://www.dhkomp.co.kr/index.html" target="_blank" rel="noopener" class="hover:text-blue-400 underline underline-offset-2">(주)동화뉴텍 ↗</a></p></div>
                 </div>
             </div>
             <div class="pt-10 border-t border-white/5 flex flex-col md:flex-row justify-between items-center text-[10px] uppercase tracking-widest">
-                <p>&copy; 2026 디피테크 (DP TECH). All rights reserved.</p>
+                <p>&copy; 2022 디피테크 (DP TECH). All rights reserved.</p>
             </div>
         </div>
     </footer>
@@ -326,8 +538,10 @@
                         successOverlay.classList.remove('hidden');
                         contactForm.reset();
                     } else {
-                        alert("전송 오류가 발생했습니다. 잠시 후 다시 시도해주세요.");
+                        alert("전송 오류가 발생했습니다. 잠시 후 다시 시도하시거나 dp@dpth.co.kr 로 메일 주세요.");
                     }
+                }).catch(() => {
+                    alert("전송 오류가 발생했습니다. 잠시 후 다시 시도하시거나 dp@dpth.co.kr 로 메일 주세요.");
                 }).finally(() => {
                     submitBtn.disabled = false;
                     btnText.textContent = '메시지 보내기';
@@ -341,6 +555,8 @@
         const menuBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
         menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        // 모바일 메뉴에서 항목을 누르면 메뉴 닫기
+        mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
 
         window.addEventListener('scroll', () => {
             const nav = document.getElementById('main-nav');
