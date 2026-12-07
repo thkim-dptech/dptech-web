@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dptech-cache-v6';
+const CACHE_NAME = 'dptech-cache-v7';
 const urlsToCache = [
   './',
   './index.html',
